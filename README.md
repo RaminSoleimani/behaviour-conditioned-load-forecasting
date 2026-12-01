@@ -9,15 +9,17 @@ The proposed Behaviour-Conditioned Neural Process (BCNP) incorporates clustering
 ```text
 behaviour-conditioned-load-forecasting/
 ├── configs/          # Experiment configurations and checkpoint selection records
-├── data/             # Prepared datasets and preprocessing reference artifacts
-├── models/           # Selected model checkpoints and fitted baselines
+├── data/             # Prepared datasets and preprocessing reference artifacts (separate archive)
+├── models/           # Selected model checkpoints and fitted baselines (release archive)
 ├── notebooks/        # Data preparation, training, evaluation and analysis
 ├── results/          # Reference results and reproduction outputs
+├── DATA_ATTRIBUTION.md # Dataset sources, licences and attribution
+├── SHA256SUMS.txt    # Archive integrity checksums
 ├── requirements.txt  # Direct scientific Python dependencies
 └── README.md
 ```
 
-The `data/`, `models/` and `results/` directories are organised by dataset or experiment. The SGSC K=3 checkpoint is shared across the main evaluation and sensitivity analyses; a separate copy is not required.
+The structure above represents the complete reproduction workspace after extraction of the required archives. The `data/` and `models/` directories are excluded from the Git history. See Section 6 for artifact availability. The `data/`, `models/` and `results/` directories are organised by dataset or experiment. The SGSC K=3 checkpoint is shared across the main evaluation and sensitivity analyses; a separate copy is not required.
 
 ## 2. Environment
 
@@ -88,7 +90,7 @@ All notebooks below are located in `notebooks/`.
 
 ## 5. Reproduction workflow
 
-1. Prepare the software environment and obtain the required data, model and reference result artifacts, retaining their relative paths.
+1. Prepare the software environment and obtain the required data and model artifacts as described in Section 6, retaining their relative paths. Reference results are included in `results/`.
 2. Run the dataset-specific preprocessing notebooks to verify the prepared datasets (optional when using the verified dataset files directly).
 3. Run the main SGSC and LCL evaluation notebooks with `RUN_MODE = "evaluate_saved"`. The SGSC notebook uses archived evaluation results and selected checkpoints; the LCL notebooks recompute test metrics from saved models.
 4. Run `SGSC_Probabilistic_Evaluation.ipynb` to reproduce the SGSC probabilistic results. By default, `USE_VERIFIED_CACHE = True` permits reuse of verified condition-level results. The notebook uses the recorded TFT and DeepAR test metrics.
@@ -109,6 +111,43 @@ Run notebooks in a writable copy of the repository, as some notebooks write or u
 
 ## 6. Data and model availability
 
-The original smart-meter archives are not included. Acquisition instructions and upstream dataset attribution are provided in the raw-data preparation guides. The complete reproduction workflow requires prepared data, selected model checkpoints and reference artifacts in the directory structure described above.
+The original smart-meter archives are not included. Acquisition instructions are provided in the raw-data preparation guides. Dataset sources, licences and attribution are documented in [DATA_ATTRIBUTION.md](DATA_ATTRIBUTION.md).
 
-For public release, the distribution arrangements for these artifacts must be established separately, including applicable dataset licences and attribution. Large binary files may require a separate artifact archive or Git LFS. The code repository alone does not provide the full saved-model reproduction workflow without the corresponding artifacts.
+### Reproduction artifacts
+
+Large binary artifacts are distributed separately from the Git history. The [GitHub Releases page](https://github.com/RaminSoleimani/behaviour-conditioned-load-forecasting/releases) is the intended distribution point for the versioned reproduction archives.
+
+| Archive | Contents | Compressed size |
+|---|---|---:|
+| `BCNP_Models.zip` | Selected model checkpoints and fitted baselines | 434.05 MiB |
+| `BCNP_Data.zip` | Prepared datasets and preprocessing reference artifacts | 232.47 MiB |
+
+The release is being prepared. Public distribution of the archives is subject to applicable data licences, privacy requirements and institutional approval. If an archive is not available, refer to the dataset-specific preparation guides and the repository's availability information. The code repository alone does not provide the complete saved-model reproduction workflow.
+
+### Download and extraction
+
+Once the corresponding release assets are available, obtain the source files and archives from the same release version. Download the required archives into the repository root, alongside `README.md` and `SHA256SUMS.txt`.
+
+Verify the downloaded archives against [SHA256SUMS.txt](SHA256SUMS.txt). On Linux or in Google Colab, when both archives are present, run the following command from the repository root:
+
+```bash
+sha256sum -c SHA256SUMS.txt
+```
+
+On Windows PowerShell, the hashes can be calculated individually using:
+
+```powershell
+Get-FileHash BCNP_Models.zip -Algorithm SHA256
+Get-FileHash BCNP_Data.zip -Algorithm SHA256
+```
+
+Compare the resulting hashes with the corresponding entries in `SHA256SUMS.txt`. Extract only verified archives. From the repository root, the archives can be extracted using Python:
+
+```bash
+python -m zipfile -e BCNP_Models.zip .
+python -m zipfile -e BCNP_Data.zip .
+```
+
+The archives already contain the top-level `models/` and `data/` directory paths, respectively. Extract into a clean copy of the repository to avoid overwriting existing artifacts. After extraction, the directory structure matches Section 1. In Colab, place the completed workspace at the project location described in Section 2.
+
+Only load serialised artifacts obtained from a trusted source. The raw datasets and their prepared derivatives remain subject to the applicable source data licences.
