@@ -1,0 +1,32 @@
+{
+  "model_name": "C12_H160_D0.3_LR1e-03",
+  "selected_by": "mean_pinball_all_quantiles_all_8_steps",
+  "validation_mql": 0.1228678,
+  "test_households": 60,
+  "origins_per_household": 17425,
+  "total_test_trajectories": 1045500,
+  "total_test_forecast_values": 8364000,
+  "input_size": 48,
+  "forecast_horizon": 8,
+  "quantiles": [
+    0.05,
+    0.1,
+    0.5,
+    0.9,
+    0.95
+  ],
+  "metric_convention": "cumulative trajectory from forecast step 1 through H",
+  "MAE_H8": 0.43007808420000243,
+  "RMSE_H8": 0.8842885243820081,
+  "MQL_H8": 0.12031221441270912,
+  "PICP80_H8": 0.8265053802008608,
+  "Width80_H8": 1.3051221223018319,
+  "PICP90_H8": 0.9247879005260641,
+  "Width90_H8": 2.030832171461392,
+  "quantile_crossing_rate_H8": 0.0029910329985652797,
+  "invalid80_rate_H8": 0.0,
+  "invalid90_rate_H8": 0.0,
+  "model_refitted": false,
+  "model_state_unchanged": true,
+  "test_elapsed_seconds": 253.12216092400013
+}

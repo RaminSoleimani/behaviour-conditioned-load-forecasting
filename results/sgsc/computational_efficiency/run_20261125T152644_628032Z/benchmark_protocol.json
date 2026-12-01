@@ -1,0 +1,39 @@
+{
+  "manuscript_version": 44,
+  "section": "6.6",
+  "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch_version": "2.14.1+cu130",
+  "neuralforecast_version": "3.2.1",
+  "batch_size": 32,
+  "context_length": 48,
+  "forecast_horizon": 8,
+  "warmup_repetitions": 10,
+  "timed_repetitions": 100,
+  "synchronisation": "CUDA before and after each timed call",
+  "timing_scope": {
+    "ANP": "one direct model forward call",
+    "Proposed model": "one direct model forward call",
+    "TFT": "one direct model forward call",
+    "DeepAR": "eight direct model forward calls; no sampling or history updates"
+  },
+  "selected_epochs": {
+    "ANP": 170,
+    "Proposed model": 140
+  },
+  "model_artifacts": {
+    "ANP": "/content/drive/MyDrive/behaviour-conditioned-load-forecasting/models/sgsc/anp/selected_epoch_170.pt",
+    "Proposed model": "/content/drive/MyDrive/behaviour-conditioned-load-forecasting/models/k_sensitivity/K3_selected.pt",
+    "DeepAR": "/content/drive/MyDrive/behaviour-conditioned-load-forecasting/models/sgsc/baselines/DeepAR/selected_model",
+    "TFT": "/content/drive/MyDrive/behaviour-conditioned-load-forecasting/models/sgsc/baselines/TFT/selected_model"
+  },
+  "checkpoint_sha256": {
+    "Proposed model": "c89c2f11b814987b1683f65fba225faa1ae0c911d69300442301e6b0cbd76cad",
+    "ANP": "a21e5985768ec81c0abac10256f74310567100e643542543a534a95895ee02b1"
+  },
+  "reference_table_10_ms": {
+    "ANP": 0.526,
+    "Proposed model": 1.129,
+    "DeepAR": 1.222,
+    "TFT": 1.51
+  }
+}

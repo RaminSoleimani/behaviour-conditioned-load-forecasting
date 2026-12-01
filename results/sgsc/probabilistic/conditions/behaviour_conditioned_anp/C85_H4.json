@@ -1,0 +1,28 @@
+{
+  "signature": {
+    "dataset_sha256": "c70865c59b0956f334c323f5e7a4fe5dfa6ac0f032474bc27fe0a76794bf1c6a",
+    "checkpoint_sha256": "c89c2f11b814987b1683f65fba225faa1ae0c911d69300442301e6b0cbd76cad",
+    "context": 85,
+    "horizon": 4,
+    "target_mode": "context_plus_future",
+    "deterministic": true,
+    "metric_protocol": "table5_sgsc_v1"
+  },
+  "row": {
+    "context": 85,
+    "horizon": 4,
+    "profiles": 21780,
+    "observations": 87120,
+    "MAE": 0.6559859500881506,
+    "RMSE": 1.0426471021017167,
+    "CRPS": 0.48982506533956394,
+    "NLL": 1.273338162340737,
+    "sharpness_sigma": 0.9699757613645331,
+    "PICP80": 0.9016758494031222,
+    "Width80": 2.486147990020948,
+    "PICP90": 0.9353879706152434,
+    "Width90": 3.190936240063992,
+    "P50_qRisk": 0.7947258021884688,
+    "P90_qRisk": 0.5301715769192757
+  }
+}

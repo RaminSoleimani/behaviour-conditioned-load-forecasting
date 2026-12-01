@@ -1,0 +1,15 @@
+{
+  "selection_metric": "mean_pinball_all_quantiles_all_8_steps",
+  "candidate_count": 12,
+  "selected_candidate_id": 12,
+  "selected_run_name": "C12_H160_D0.3_LR1e-03",
+  "hidden_size": 160,
+  "dropout": 0.3,
+  "learning_rate": 0.001,
+  "validation_mql": 0.1210245065205924,
+  "quantile_crossing_rate": 0.0011959588713534,
+  "runner_up_validation_mql": 0.1211321177473481,
+  "retrained_after_selection": false,
+  "validation_added_to_training": false,
+  "test_used_for_selection": false
+}

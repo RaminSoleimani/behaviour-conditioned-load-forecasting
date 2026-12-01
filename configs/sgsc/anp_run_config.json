@@ -1,0 +1,49 @@
+{
+  "run_name": "pure_anp_fixed_lr",
+  "training": {
+    "seed": 1337,
+    "epochs": 200,
+    "batch_size": 32,
+    "base_lr": 0.0001,
+    "label_lr": 0.0002,
+    "grad_clip": 1.0,
+    "ema_decay": 0.999,
+    "monitor_every": 5,
+    "checkpoint_every": 5,
+    "train_min_context": 48,
+    "train_max_context": 96,
+    "monitor_panel_size": 512,
+    "monitor_contexts": [
+      48,
+      64,
+      80,
+      95
+    ],
+    "monitor_horizons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "monitor_batch_size": 128,
+    "num_workers": 0
+  },
+  "data_info": {
+    "num_behaviours": 3,
+    "profile_length": 104,
+    "x_dim": 1,
+    "y_dim": 1,
+    "n_train": 101640,
+    "n_val": 21780,
+    "n_test": 21780
+  },
+  "architecture": "Pure Attentive Neural Process",
+  "total_parameters": 265219,
+  "trainable_parameters": 265218,
+  "test_used": false,
+  "automatic_best_checkpoint": false
+}
