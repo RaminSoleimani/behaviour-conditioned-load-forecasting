@@ -95,7 +95,7 @@ All notebooks below are located in `notebooks/`.
 3. Run the main SGSC and LCL evaluation notebooks with `RUN_MODE = "evaluate_saved"`. The SGSC notebook uses archived evaluation results and selected checkpoints; the LCL notebooks recompute test metrics from saved models.
 4. Run `SGSC_Probabilistic_Evaluation.ipynb` to reproduce the SGSC probabilistic results. By default, `USE_VERIFIED_CACHE = True` permits reuse of verified condition-level results. The notebook uses the recorded TFT and DeepAR test metrics.
 5. Run the behavioural conditioning and K-sensitivity notebooks for the corresponding analyses. Behavioural interventions use frozen trained parameters. In the K-sensitivity training and validation notebook, `RUN_TRAINING` and `RUN_VALIDATION` are disabled by default; the separate evaluation notebook performs the test-grid evaluation.
-6. Run the computational efficiency notebook on a GPU to measure forward-pass execution time. Timing results depend on hardware and software configuration.
+6. Run the computational efficiency notebook on a GPU to measure forward-pass execution time. Timing results depend on hardware and software configuration. Final GPU reproduction of the reference timing results has not been completed.
 
 To train new models, use the `retrain` mode in the main training notebooks or enable the relevant optional training controls in the sensitivity notebook. Saved-result reproduction and training from scratch are distinct workflows. Optional retraining, preprocessing export and K-means refitting have not all been independently reverified in the final repository.
 
@@ -115,20 +115,20 @@ The original smart-meter archives are not included. Acquisition instructions are
 
 ### Reproduction artifacts
 
-Large binary artifacts are distributed separately from the Git history. The [GitHub Releases page](https://github.com/RaminSoleimani/behaviour-conditioned-load-forecasting/releases) is the intended distribution point for the versioned reproduction archives.
+Large binary artifacts are distributed separately from the Git history through [GitHub Release v1.0.0](https://github.com/RaminSoleimani/behaviour-conditioned-load-forecasting/releases/tag/v1.0.0).
 
 | Archive | Contents | Compressed size |
 |---|---|---:|
-| `BCNP_Models.zip` | Selected model checkpoints and fitted baselines | 434.05 MiB |
-| `BCNP_Data.zip` | Prepared datasets and preprocessing reference artifacts | 232.47 MiB |
+| [BCNP_Models.zip](https://github.com/RaminSoleimani/behaviour-conditioned-load-forecasting/releases/download/v1.0.0/BCNP_Models.zip) | Selected model checkpoints and fitted baselines | 434.05 MiB |
+| [BCNP_Data.zip](https://github.com/RaminSoleimani/behaviour-conditioned-load-forecasting/releases/download/v1.0.0/BCNP_Data.zip) | Prepared datasets and preprocessing reference artifacts | 232.47 MiB |
 
-The release is being prepared. Public distribution of the archives is subject to applicable data licences, privacy requirements and institutional approval. If an archive is not available, refer to the dataset-specific preparation guides and the repository's availability information. The code repository alone does not provide the complete saved-model reproduction workflow.
+Access to release assets follows the repository's access permissions. Redistribution of the data artifacts remains subject to applicable source licences and privacy requirements. The code repository alone does not provide the complete saved-model reproduction workflow.
 
 ### Download and extraction
 
-Once the corresponding release assets are available, obtain the source files and archives from the same release version. Download the required archives into the repository root, alongside `README.md` and `SHA256SUMS.txt`.
+Obtain the versioned source files and both archives from Release v1.0.0. Download the archives into the extracted repository root, alongside `README.md` and `SHA256SUMS.txt`.
 
-Verify the downloaded archives against [SHA256SUMS.txt](SHA256SUMS.txt). On Linux or in Google Colab, when both archives are present, run the following command from the repository root:
+The integrity of the downloaded archives can be checked against [SHA256SUMS.txt](SHA256SUMS.txt). On Linux or in Google Colab, when both archives are present, run the following command from the repository root:
 
 ```bash
 sha256sum -c SHA256SUMS.txt
