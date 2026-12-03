@@ -95,7 +95,7 @@ All notebooks below are located in `notebooks/`.
 3. Run the main SGSC and LCL evaluation notebooks with `RUN_MODE = "evaluate_saved"`. The SGSC notebook uses archived evaluation results and selected checkpoints; the LCL notebooks recompute test metrics from saved models.
 4. Run `SGSC_Probabilistic_Evaluation.ipynb` to reproduce the SGSC probabilistic results. By default, `USE_VERIFIED_CACHE = True` permits reuse of verified condition-level results. The notebook uses the recorded TFT and DeepAR test metrics.
 5. Run the behavioural conditioning and K-sensitivity notebooks for the corresponding analyses. Behavioural interventions use frozen trained parameters. In the K-sensitivity training and validation notebook, `RUN_TRAINING` and `RUN_VALIDATION` are disabled by default; the separate evaluation notebook performs the test-grid evaluation.
-6. Run the computational efficiency notebook on a GPU to measure forward-pass execution time. Timing results depend on hardware and software configuration. Final GPU reproduction of the reference timing results has not been completed.
+6. Run the computational efficiency notebook on a GPU to measure forward-pass execution time. Timing results depend on hardware and software configuration. The GPU benchmark was reproduced on an NVIDIA RTX PRO 6000 Blackwell Server Edition using the recorded protocol. Parameter counts matched Table 10 exactly, and the measured median forward-pass times differed from the reference values by less than 2% for all four models. The [benchmark summary](results/sgsc/computational_efficiency/run_20261202T184851_207204Z/benchmark_summary.csv) and [benchmark protocol](results/sgsc/computational_efficiency/run_20261202T184851_207204Z/benchmark_protocol.json) are retained with the individual timings. The original Table 10 values are retained as reference measurements.
 
 To train new models, use the `retrain` mode in the main training notebooks or enable the relevant optional training controls in the sensitivity notebook. Saved-result reproduction and training from scratch are distinct workflows. Optional retraining, preprocessing export and K-means refitting have not all been independently reverified in the final repository.
 
@@ -126,7 +126,7 @@ Access to release assets follows the repository's access permissions. Redistribu
 
 ### Download and extraction
 
-Obtain the versioned source files and both archives from Release v1.0.0. Download the archives into the extracted repository root, alongside `README.md` and `SHA256SUMS.txt`.
+Obtain the current source files from the `main` branch and both artifact archives from Release v1.0.0. The source-code snapshot attached to that release predates the final GPU benchmark update. Download the archives into the repository root, alongside `README.md` and `SHA256SUMS.txt`.
 
 The integrity of the downloaded archives can be checked against [SHA256SUMS.txt](SHA256SUMS.txt). On Linux or in Google Colab, when both archives are present, run the following command from the repository root:
 
